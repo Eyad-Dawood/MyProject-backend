@@ -5,6 +5,6 @@ static public class InfrastructureEmailErrors
 
     static public readonly Error EmailServiceError = DomainCommonErrors.CustomFailure(
         ClaseName,
-        "EmailServiceError",
+        "email_service_error",
         "An error occurred while sending the email. Please try again later.");
 }

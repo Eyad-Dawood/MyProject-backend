@@ -6,11 +6,11 @@ public static class InfrastrucureConcurrencyErrors
 
     static public readonly Error InvalidConcurrencyFormat = DomainCommonErrors.CustomValidation(
         ClassName,
-        "InvalidConcurrencyFormat",
+        "invalid_concurrency_format",
         "The provided concurrency token format is invalid.");
 
     static public readonly Error ConcurrencyTokenRequired = DomainCommonErrors.CustomValidation(
         ClassName,
-        "ConcurrencyTokenRequired",
+        "concurrency_token_required",
         "A concurrency token is required for this operation.");
 }

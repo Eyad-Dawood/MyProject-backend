@@ -15,43 +15,25 @@
                 };
             }
 
-            if (errors.All(e => e.Type == ErrorKind.Validation))
-            {
-                return new ProblemDetails
-                {
-                    Status = StatusCodes.Status400BadRequest,
-                    Title = "Validation Error",
-                    Detail = "One or more validation errors occurred.",
-                    Type = "https://httpstatuses.com/400",
-                    Extensions =
-                        {
-                            ["errors"] = errors.Select(e => e.Description)
-                        }
-                };
-            }
             var error = errors[0];
 
-            var statusCode = error.Type switch
+            (int statusCode,string title) = error.Type switch
             {
-                ErrorKind.Conflict => StatusCodes.Status409Conflict,
-                ErrorKind.Validation => StatusCodes.Status400BadRequest,
-                ErrorKind.NotFound => StatusCodes.Status404NotFound,
-                ErrorKind.Unauthorized => StatusCodes.Status401Unauthorized,
-                ErrorKind.Forbidden => StatusCodes.Status403Forbidden,
-                _ => StatusCodes.Status500InternalServerError,
+                ErrorKind.Conflict => (StatusCodes.Status409Conflict, "Conflict"),
+                ErrorKind.Validation => (StatusCodes.Status400BadRequest, "Bad Request"),
+                ErrorKind.NotFound => (StatusCodes.Status404NotFound, "Not Found"),
+                ErrorKind.Unauthorized => (StatusCodes.Status401Unauthorized, "Unauthorized"),
+                ErrorKind.Forbidden => (StatusCodes.Status403Forbidden, "Forbidden"),
+                _ => (StatusCodes.Status500InternalServerError, "Internal Server Error"),
             };
 
             return new ProblemDetails
             {
                 Status = statusCode,
-                Title = error.Type.ToString(),
+                Title = title,
                 Detail = error.Description,
-                Type = $"https://httpstatuses.com/{statusCode}",
-                Instance = context?.Request.Path,
-                Extensions =
-        {
-            ["errors"] = errors.Select(e => e.Description)
-        }
+                Type = error.Code.ToLower(),
+                Instance = context?.Request.Path
             };
         }
     }
