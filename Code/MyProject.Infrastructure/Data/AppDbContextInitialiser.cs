@@ -14,12 +14,6 @@ public class AppDbContextInitialiser(
         {
             try
             {
-                if (await DatabaseAlreadyExistsAsync())
-                {
-                    logger.LogInformation("Database already exists. Skipping database creation.");
-                    return;
-                }
-
                 await context.Database.MigrateAsync();
                 return;
             }

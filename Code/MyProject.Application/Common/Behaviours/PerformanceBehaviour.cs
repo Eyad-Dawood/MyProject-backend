@@ -21,7 +21,7 @@ public class PerformanceBehaviour<TRequest, TResponse>(
 
         var elapsedMilliseconds = stopWatch.ElapsedMilliseconds;
 
-        if(elapsedMilliseconds>500)
+        if (elapsedMilliseconds > 500)
         {
             var requestName = typeof(TRequest).Name;
             var userId = user.Id ?? string.Empty;
@@ -29,11 +29,21 @@ public class PerformanceBehaviour<TRequest, TResponse>(
 
             if (!string.IsNullOrEmpty(userId))
             {
-                userName = await identityService.GetUserNameAsync(userId,ct);
+                userName = await identityService.GetUserNameAsync(userId, ct);
             }
+
+            if (request is
+                GenerateTokenQuery)
+            {
+                //very secret information , cannot log the full request
+                logger.LogWarning(
+                    "Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, userId, userName, "Sensitive Information");
+            }
+            else
+            {
                 logger.LogWarning(
                     "Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, userId, userName, request);
-            
+            }
         }
 
         return response;
