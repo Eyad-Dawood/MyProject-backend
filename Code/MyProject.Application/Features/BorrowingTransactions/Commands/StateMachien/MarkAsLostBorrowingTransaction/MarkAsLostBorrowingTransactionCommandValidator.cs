@@ -1,0 +1,14 @@
+﻿
+namespace BookOrbit.Application.Features.BorrowingTransactions.Commands.StateMachien.MarkAsLostBorrowingTransaction;
+public class MarkAsLostBorrowingTransactionCommandValidator : AbstractValidator<MarkAsLostBorrowingTransactionCommand>
+{
+    public MarkAsLostBorrowingTransactionCommandValidator()
+    {
+        RuleFor(x => x.BorrowingTransactionId)
+            .Cascade(CascadeMode.Stop)
+            .BorrowingTransactionIdRules();
+        RuleFor(x => x.RowVersion)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty();
+    }
+}
