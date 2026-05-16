@@ -8,8 +8,7 @@ namespace MyProject.Infrastructure.BackgroundJobs
 
        /* private static readonly Dictionary<Type, object> ExpirationStateConditions = new()
     {
-        { typeof(BorrowingRequest), BorrowingRequestState.Pending },
-        { typeof(LendingListRecord), LendingListRecordState.Available }
+        { typeof(ExpirationEntity), ExpriationEntityStateEnum.SearchForState(Avilable/Pending) }
     };*/
 
         protected override async Task ExecuteAsync(CancellationToken ct)

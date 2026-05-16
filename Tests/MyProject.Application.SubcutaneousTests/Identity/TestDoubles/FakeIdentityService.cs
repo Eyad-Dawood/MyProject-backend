@@ -18,9 +18,6 @@ internal sealed class FakeIdentityService : IIdentityService
     public Task<Result<AppUserDto>> GetUserByIdAsync(string id, CancellationToken ct = default)
         => Task.FromResult(GetUserResult);
 
-    public Task<Result<string>> CreateStudent(string name, string email, string password, CancellationToken ct = default)
-        => Task.FromResult<Result<string>>(Guid.NewGuid().ToString());
-
     public Task<Result<Deleted>> DeleteUserByIdAsync(string userId, CancellationToken ct = default)
         => Task.FromResult<Result<Deleted>>(Result.Deleted);
 

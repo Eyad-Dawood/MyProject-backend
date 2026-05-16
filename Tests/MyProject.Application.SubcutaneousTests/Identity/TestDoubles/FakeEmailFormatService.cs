@@ -13,16 +13,4 @@ internal sealed class FakeEmailFormatService : IEmailFormatService
 
     public Result<string> ResetPasswordEmailFormat(string link)
         => ResetPasswordResult;
-
-    public Result<string> BookCopyRequestedEmailFormat(string bookTitle)
-        => "book-requested";
-
-    public Result<string> BorrowingRequestAcceptedEmailFormat(string bookTitle)
-        => "borrowing-accepted";
-
-    public Result<string> BookDeliveryConfirmationEmailFormat(string otp)
-        => $"book-delivery-confirmation-{otp}";
-
-    public Result<string> BookReturningConfirmationEmailFormat(string otp)
-        => $"book-returning-confirmation-{otp}";
 }
