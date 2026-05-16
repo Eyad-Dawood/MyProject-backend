@@ -3,7 +3,7 @@
 public class TokenProvider
     (IAppDbContext context,
     IConfiguration configuration,
-    TimeProvider timeProvider): ITokenProvider
+    TimeProvider timeProvider) : ITokenProvider
 {
     public async Task<Result<TokenDto>> GenerateJwtTokenAsync(AppUserDto user, CancellationToken ct)
     {
@@ -34,12 +34,12 @@ public class TokenProvider
             new(ClaimTypes.Email,user.Email),
         };
 
-        foreach (var claim in user.Claims) 
+        foreach (var claim in user.Claims)
         {
             claims.Add(claim);
         }
 
-        foreach(var role in user.Roles)
+        foreach (var role in user.Roles)
         {
             claims.Add(new Claim(ClaimTypes.Role, role));
         }
@@ -61,7 +61,7 @@ public class TokenProvider
         //delete old refresh token
         await context.RefreshTokens.
             Where(rt => rt.UserId == user.UserId)
-            .ExecuteDeleteAsync (ct);
+            .ExecuteDeleteAsync(ct);
 
         //create new one
 

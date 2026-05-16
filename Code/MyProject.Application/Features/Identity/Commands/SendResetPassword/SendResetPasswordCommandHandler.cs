@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Commands.SendResetPassword;
+
 public class SendResetPasswordCommandHandler(
     IPasswordService passwordService,
     ILogger<SendResetPasswordCommandHandler> logger,

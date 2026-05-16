@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Commands.SendEmailConfirmation;
+
 public class SendEmailConfirmationCommandValidator : AbstractValidator<SendEmailConfirmationCommand>
 {
     public SendEmailConfirmationCommandValidator()

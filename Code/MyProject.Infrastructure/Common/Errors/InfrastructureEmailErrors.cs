@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Infrastructure.Common.Errors;
+
 static public class InfrastructureEmailErrors
 {
     private const string ClaseName = "Infrastructure";

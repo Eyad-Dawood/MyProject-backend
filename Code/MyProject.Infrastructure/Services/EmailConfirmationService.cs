@@ -1,5 +1,6 @@
 ﻿
 namespace MyProject.Infrastructure.Services;
+
 public class EmailConfirmationService(
     UserManager<AppUser> userManager,
     ILogger<EmailConfirmationService> logger) : IEmailConfirmationService
@@ -38,7 +39,7 @@ public class EmailConfirmationService(
             decodedToken = Encoding.UTF8.GetString(
                 WebEncoders.Base64UrlDecode(encodedToken));
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             logger.LogError(ex, "Failed to decode the email confirmation token for email: {Email}", email);
             return InfrastructureIdentityErrors.InvalidEmailConfirmationToken;

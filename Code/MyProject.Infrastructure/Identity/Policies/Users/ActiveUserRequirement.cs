@@ -21,12 +21,12 @@ public class ActiveUserHandler(
         }
 
         var userConfirmedEmail = await userManager.Users
-            .FirstOrDefaultAsync(u=>u.Id==userId&&u.EmailConfirmed);
+            .FirstOrDefaultAsync(u => u.Id == userId && u.EmailConfirmed);
 
-        if(userConfirmedEmail is null)
+        if (userConfirmedEmail is null)
         {
             context.Fail();
-            logger.LogWarning("Authorization failed: userId : [{userId}] not found in system or hasnt confirm his email",userId);
+            logger.LogWarning("Authorization failed: userId : [{userId}] not found in system or hasnt confirm his email", userId);
             return;
         }
 

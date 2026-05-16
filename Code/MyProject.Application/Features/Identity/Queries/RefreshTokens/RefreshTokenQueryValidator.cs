@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Queries.RefreshTokens;
+
 public class RefreshTokenQueryValidator : AbstractValidator<RefreshTokenQuery>
 {
     public RefreshTokenQueryValidator()

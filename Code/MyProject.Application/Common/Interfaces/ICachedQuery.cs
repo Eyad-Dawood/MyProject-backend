@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Common.Interfaces;
+
 public interface ICachedQuery
 {
     string CacheKey { get; }

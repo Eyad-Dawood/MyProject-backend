@@ -1,13 +1,13 @@
 namespace MyProject.Application.SubcutaneousTests.Identity.Commands;
 
+using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using MyProject.Application.Features.Identity.Commands.ChangePassword;
 using MyProject.Application.Features.Identity.Commands.ConfirmEmail;
 using MyProject.Application.Features.Identity.Commands.ResetPassowrd;
 using MyProject.Application.Features.Identity.Commands.SendEmailConfirmation;
 using MyProject.Application.Features.Identity.Commands.SendResetPassword;
 using MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
-using FluentAssertions;
-using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
 public class IdentityCommandsSubcutaneousTests

@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Queries.GenerateTokens;
+
 public class GenerateTokenQueryValidator : AbstractValidator<GenerateTokenQuery>
 {
     public GenerateTokenQueryValidator()
@@ -7,7 +8,7 @@ public class GenerateTokenQueryValidator : AbstractValidator<GenerateTokenQuery>
             .Cascade(CascadeMode.Stop)
             .EmailRules();
 
-        RuleFor(x=> x.Password)
+        RuleFor(x => x.Password)
             .Cascade(CascadeMode.Stop)
             .PasswordRules();
 

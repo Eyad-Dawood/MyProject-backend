@@ -1,10 +1,11 @@
 ﻿
 namespace MyProject.Infrastructure.Identity.Policies;
+
 public class RegisteredUserOwnershipRequirement : IAuthorizationRequirement;
 
 
 public class RegisteredUserOwnershipHandler(
-    ILogger<RegisteredUserOwnershipHandler>logger,
+    ILogger<RegisteredUserOwnershipHandler> logger,
     IRouteParameterService routeParameterService,
     ICurrentUser currentUser) : AuthorizationHandler<RegisteredUserOwnershipRequirement>
 {

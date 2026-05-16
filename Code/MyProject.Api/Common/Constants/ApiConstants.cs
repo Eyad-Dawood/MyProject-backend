@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Api.Common.Constants;
+
 static public class ApiConstants
 {
     public const int NormalRateLimiteMaxRequests = 60;

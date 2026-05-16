@@ -2,7 +2,7 @@ namespace MyProject.Domain.Identity;
 
 public sealed class RefreshToken : Entity, IAuditableEntity
 {
-    public DateTimeOffset CreatedAtUtc { get;}
+    public DateTimeOffset CreatedAtUtc { get; }
     public string? CreatedBy { get; }
     public DateTimeOffset LastModifiedUtc { get; }
     public string? LastModifiedBy { get; }
@@ -27,9 +27,9 @@ public sealed class RefreshToken : Entity, IAuditableEntity
     }
 
     public static Result<RefreshToken> Create(
-        Guid id, 
-        string? token, 
-        string? userId, 
+        Guid id,
+        string? token,
+        string? userId,
         DateTimeOffset expiresOnUtc)
     {
         if (id == Guid.Empty)

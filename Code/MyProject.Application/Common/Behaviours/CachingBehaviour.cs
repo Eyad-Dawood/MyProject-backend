@@ -1,7 +1,8 @@
 ﻿
 namespace MyProject.Application.Common.Behaviours;
+
 public class CachingBehaviour<TRequest, TResponse>(
-    ILogger<CachingBehaviour<TRequest,TResponse>> logger,
+    ILogger<CachingBehaviour<TRequest, TResponse>> logger,
     IAppCache appCache)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : ICachedQuery

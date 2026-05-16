@@ -2,6 +2,6 @@
 
 public interface IExpirableEntity
 {
-    DateTimeOffset? ExpirationDateUtc { get;}
+    DateTimeOffset? ExpirationDateUtc { get; }
 }
 

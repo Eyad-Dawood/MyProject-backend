@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Api.Services;
+
 public class RouteParameterService(IHttpContextAccessor httpContextAccessor) : IRouteParameterService
 {
     public Result<string> GetRouteParameter(string parameterName)

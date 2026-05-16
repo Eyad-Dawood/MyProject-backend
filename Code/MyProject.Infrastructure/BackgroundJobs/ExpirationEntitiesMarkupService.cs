@@ -6,10 +6,10 @@ namespace MyProject.Infrastructure.BackgroundJobs
     {
         private readonly BackgroundServicesSettings Options = options.Value;
 
-       /* private static readonly Dictionary<Type, object> ExpirationStateConditions = new()
-    {
-        { typeof(ExpirationEntity), ExpriationEntityStateEnum.SearchForState(Avilable/Pending) }
-    };*/
+        /* private static readonly Dictionary<Type, object> ExpirationStateConditions = new()
+     {
+         { typeof(ExpirationEntity), ExpriationEntityStateEnum.SearchForState(Avilable/Pending) }
+     };*/
 
         protected override async Task ExecuteAsync(CancellationToken ct)
         {

@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Common.Interfaces;
+
 public interface IEmailConfirmationService
 {
     Task<Result<EmailConfirmationTokenDto>> GenerateEmailConfirmationTokenAsync(string email, CancellationToken ct = default);

@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Commands.ChangePassword;
+
 public record ChangePasswordCommand(
     string Email,
     string OldPassword,

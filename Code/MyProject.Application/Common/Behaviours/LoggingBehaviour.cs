@@ -1,6 +1,7 @@
 ﻿
 namespace MyProject.Application.Common.Behaviours;
-public class LoggingBehaviour<TRequest>(ICurrentUser user,IIdentityService identityService,ILogger<TRequest> logger)
+
+public class LoggingBehaviour<TRequest>(ICurrentUser user, IIdentityService identityService, ILogger<TRequest> logger)
     : IRequestPreProcessor<TRequest>
     where TRequest : notnull
 {
@@ -12,7 +13,7 @@ public class LoggingBehaviour<TRequest>(ICurrentUser user,IIdentityService ident
 
         if (!string.IsNullOrEmpty(userId))
         {
-            userName = await identityService.GetUserNameAsync(userId,ct);
+            userName = await identityService.GetUserNameAsync(userId, ct);
         }
 
         logger.LogInformation(

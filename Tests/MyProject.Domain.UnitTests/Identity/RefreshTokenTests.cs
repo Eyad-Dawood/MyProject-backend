@@ -1,7 +1,7 @@
 namespace MyProject.Domain.UnitTests.Identity;
 
-using MyProject.Domain.Identity;
 using FluentAssertions;
+using MyProject.Domain.Identity;
 using Xunit;
 
 public class RefreshTokenTests

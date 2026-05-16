@@ -1,3 +1,3 @@
 ﻿namespace MyProject.Application.Common.Models;
 
-public record ConcurrencyCommand<TResponse>(string RowVersion): IRequest<TResponse>;
+public record ConcurrencyCommand<TResponse>(string RowVersion) : IRequest<TResponse>;

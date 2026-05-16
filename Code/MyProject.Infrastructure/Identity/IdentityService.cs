@@ -58,7 +58,7 @@ public class IdentityService(
             return InfrastructureIdentityErrors.UserNotFoundById;
 
         return new AppUserDto(
-            user.UserName??"Unknown",
+            user.UserName ?? "Unknown",
             user.Id,
             user.Email!,
             await userManager.GetRolesAsync(user),

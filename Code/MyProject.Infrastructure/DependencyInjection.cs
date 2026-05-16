@@ -1,4 +1,5 @@
 namespace MyProject.Infrastructure;
+
 static public class DependencyInjection
 {
     static public IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)

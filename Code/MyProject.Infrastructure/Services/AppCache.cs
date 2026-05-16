@@ -1,9 +1,10 @@
 ﻿namespace MyProject.Infrastructure.Services;
+
 public class AppCache : IAppCache
 {
     private readonly HybridCacheEntryFlags flags;
     private readonly HybridCache cache;
-    private readonly CacheSettings settings ;
+    private readonly CacheSettings settings;
 
     public AppCache(HybridCache cache, IOptions<CacheSettings> settings)
     {

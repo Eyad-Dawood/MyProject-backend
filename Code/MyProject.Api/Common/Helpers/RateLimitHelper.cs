@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Api.Common.Helpers;
+
 public static class RateLimitHelper
 {
     public static void AddSlidingPolicy(

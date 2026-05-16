@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Api;
+
 static public class DependencyInjection
 {
     private const string AppSettingsSectionName = "AppSettings";
@@ -28,7 +29,7 @@ static public class DependencyInjection
 
         return services;
     }
-    public static IServiceCollection AddSettings(this IServiceCollection services,IConfiguration configuration)
+    public static IServiceCollection AddSettings(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<AppSettings>(configuration.GetSection(AppSettingsSectionName));
         services.Configure<CacheSettings>(configuration.GetSection(CacheSettingsSectionName));
@@ -39,8 +40,9 @@ static public class DependencyInjection
     }
     public static IServiceCollection AddControllerWithJsonConfiguration(this IServiceCollection services)
     {
-        services.AddControllers().AddJsonOptions(options => {
-            
+        services.AddControllers().AddJsonOptions(options =>
+        {
+
             options
             .JsonSerializerOptions
             .DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
@@ -159,7 +161,7 @@ static public class DependencyInjection
         services.AddExceptionHandler<GlobalExceptionHandler>();
         return services;
     }
-    static public IServiceCollection AddAppOutputCaching(this IServiceCollection services , IConfiguration configuration)
+    static public IServiceCollection AddAppOutputCaching(this IServiceCollection services, IConfiguration configuration)
     {
         var cacheSettings = configuration.GetSection(CacheSettingsSectionName).Get<CacheSettings>()!;
 
@@ -172,7 +174,7 @@ static public class DependencyInjection
 
         return services;
     }
-    static private IServiceCollection AddHybridCaching(this IServiceCollection services,IConfiguration configuration)
+    static private IServiceCollection AddHybridCaching(this IServiceCollection services, IConfiguration configuration)
     {
         var cacheSettings = configuration.GetSection(CacheSettingsSectionName).Get<CacheSettings>()!;
 

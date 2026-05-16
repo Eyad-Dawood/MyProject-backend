@@ -4,7 +4,7 @@ namespace MyProject.Api.Controllers;
 [Route("api/v{version:apiVersion}/identity")]
 [ApiVersion("1.0")]
 [ApiController]
-public class IdentityController(ISender sender,ICurrentUser currentUser) : ApiController
+public class IdentityController(ISender sender, ICurrentUser currentUser) : ApiController
 {
     [HttpPost("token")]
     [ProducesResponseType(typeof(TokenDto), StatusCodes.Status200OK)]

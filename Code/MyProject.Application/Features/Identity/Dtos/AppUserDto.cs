@@ -3,7 +3,7 @@
 public record AppUserDto(
     string Name,
     string UserId,
-    string Email, 
+    string Email,
     IList<string> Roles,
     IList<Claim> Claims,
     bool EmailConfirmed);

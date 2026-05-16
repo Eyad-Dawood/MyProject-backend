@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Common.Interfaces;
+
 public interface IAppCache
 {
     Task<T> GetOrCreateAsync<T>(

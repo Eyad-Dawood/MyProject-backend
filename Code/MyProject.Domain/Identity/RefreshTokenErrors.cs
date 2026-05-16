@@ -11,4 +11,4 @@ public static class RefreshTokenErrors
     static public readonly Error AlreadyUsed = DomainCommonErrors.CustomValidation(ClassName, "token_already_used", "Token Already Used");
     static public readonly Error CannotUseRevokedToken = DomainCommonErrors.CustomValidation(ClassName, "cannot_use_revoked_token", "Cannot mark a token with [use] while its revoked");
 
-} 
+}

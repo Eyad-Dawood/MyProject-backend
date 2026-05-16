@@ -1,5 +1,6 @@
 ﻿
 namespace MyProject.Application.Features.Identity;
+
 static public class IdentityGeneralValidator
 {
 

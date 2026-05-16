@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Queries.RefreshTokens;
+
 public class RefreshTokenQueryHandler(
     ILogger<RefreshTokenQueryHandler> logger,
     ITokenProvider tokenProvider,
@@ -35,7 +36,7 @@ public class RefreshTokenQueryHandler(
 
         var refreshToken = await context.RefreshTokens
             .FirstOrDefaultAsync(
-            r=>r.UserId == userId
+            r => r.UserId == userId
             && r.Token == query.RefreshToken,
             ct);
 
@@ -48,7 +49,7 @@ public class RefreshTokenQueryHandler(
         }
 
         var generateTokenResult = await tokenProvider.GenerateJwtTokenAsync(getUserResult.Value, ct);
-        
+
         if (generateTokenResult.IsFailure)
         {
             logger.LogError("Generate Jwt Token error occurred: {ErrorDescription}", getUserResult.TopError.Description);
@@ -56,7 +57,7 @@ public class RefreshTokenQueryHandler(
             return generateTokenResult.Errors;
         }
 
- 
+
         return generateTokenResult.Value;
     }
 }

@@ -1,9 +1,10 @@
 ﻿namespace MyProject.Application.Common.Interfaces.GetAllQueryHandlers;
-    public abstract class BasePagedQueryHandler<TEntity, TDto, TQuery>
-        : IRequestHandler<TQuery, Result<PaginatedList<TDto>>>
-    where TEntity : Entity
-    where TDto : class
-    where TQuery : IPagedQuery<TDto>
+
+public abstract class BasePagedQueryHandler<TEntity, TDto, TQuery>
+    : IRequestHandler<TQuery, Result<PaginatedList<TDto>>>
+where TEntity : Entity
+where TDto : class
+where TQuery : IPagedQuery<TDto>
 {
     protected abstract Dictionary<
         string,

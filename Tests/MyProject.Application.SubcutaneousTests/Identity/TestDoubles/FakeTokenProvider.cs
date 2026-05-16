@@ -1,9 +1,9 @@
 namespace MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
 
-using System.Security.Claims;
 using MyProject.Application.Common.Interfaces;
 using MyProject.Application.Features.Identity.Dtos;
 using MyProject.Domain.Common.Results;
+using System.Security.Claims;
 
 internal sealed class FakeTokenProvider : ITokenProvider
 {

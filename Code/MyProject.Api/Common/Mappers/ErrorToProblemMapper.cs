@@ -17,7 +17,7 @@
 
             var error = errors[0];
 
-            (int statusCode,string title) = error.Type switch
+            (int statusCode, string title) = error.Type switch
             {
                 ErrorKind.Conflict => (StatusCodes.Status409Conflict, "Conflict"),
                 ErrorKind.Validation => (StatusCodes.Status400BadRequest, "Bad Request"),

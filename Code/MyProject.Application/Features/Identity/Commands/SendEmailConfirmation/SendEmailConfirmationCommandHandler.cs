@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Commands.SendEmailConfirmation;
+
 public class SendEmailConfirmationCommandHandler(
     IEmailConfirmationService emailConfirmationService,
     ILogger<SendEmailConfirmationCommandHandler> logger,

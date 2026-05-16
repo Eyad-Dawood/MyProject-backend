@@ -2,6 +2,7 @@
 using MyProject.Infrastructure.Data;
 
 namespace MyProject.Application.SubcutaneousTests.Common;
+
 public static class CommonTestsFactory
 {
     static public AppDbContext CreateDbContext(string? databaseName = null)

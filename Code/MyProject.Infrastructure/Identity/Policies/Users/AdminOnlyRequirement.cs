@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Infrastructure.Identity.Policies;
+
 public class AdminOnlyRequirement : IAuthorizationRequirement;
 
 

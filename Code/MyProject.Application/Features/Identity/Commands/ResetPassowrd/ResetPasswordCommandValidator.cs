@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Commands.ResetPassowrd;
+
 public class ResetPasswordCommandValidator : AbstractValidator<ResetPasswordCommand>
 {
     public ResetPasswordCommandValidator()

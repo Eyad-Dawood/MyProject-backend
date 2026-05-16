@@ -1,8 +1,9 @@
 ﻿
 namespace MyProject.Infrastructure.Services;
+
 public class RouteService(
     IOptionsSnapshot<Urls> settings) : IRouteService
-    
+
 {
     public readonly Urls _settings = settings.Value;
     public string GetEmailConfirmationRoute(string email, string token)

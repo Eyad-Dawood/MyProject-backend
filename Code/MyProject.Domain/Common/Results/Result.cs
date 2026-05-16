@@ -8,7 +8,7 @@ public static class Result
     public static Updated Updated => default;
 }
 
-public sealed class Result<TValue> : 
+public sealed class Result<TValue> :
     IResult<TValue>,
     IErrorFactory<Result<TValue>>
 {

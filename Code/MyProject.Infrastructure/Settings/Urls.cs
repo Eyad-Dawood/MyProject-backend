@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Infrastructure.Settings;
+
 public class Urls
 {
     public string FrontEndUrl { get; set; } = string.Empty;

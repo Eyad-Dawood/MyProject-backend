@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity.Queries.GetUserById;
+
 public class GetUserByIdQueryHandler(
     IIdentityService identityService,
     ILogger<GetUserByIdQueryHandler> logger)

@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Infrastructure.Services;
+
 public class EmailFormatService(ILogger<EmailFormatService> logger) : IEmailFormatService
 {
     public const string ConfirmEmailFormatFilePath = @"Common/EmailTemplates/ConfirmEmailFormat.html";

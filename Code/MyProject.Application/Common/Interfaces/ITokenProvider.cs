@@ -2,6 +2,6 @@
 
 public interface ITokenProvider
 {
-    Task<Result<TokenDto>> GenerateJwtTokenAsync(AppUserDto user,CancellationToken ct);
+    Task<Result<TokenDto>> GenerateJwtTokenAsync(AppUserDto user, CancellationToken ct);
     ClaimsPrincipal? GetPrincipalFromExpiredToken(string ExpiredAccessToken);
 }

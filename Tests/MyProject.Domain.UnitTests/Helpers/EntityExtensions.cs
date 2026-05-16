@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 
 namespace MyProject.Domain.UnitTests.Helpers;
+
 static public class EntityExtensions
 {
     public static T SetCreatedAt<T>(this T entity, DateTimeOffset createdAtUtc) where T : class

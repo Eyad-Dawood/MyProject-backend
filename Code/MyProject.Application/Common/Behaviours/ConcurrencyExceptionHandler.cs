@@ -4,7 +4,7 @@ namespace MyProject.Application.Common.Behaviours;
 public class ConcurrencyExceptionHandler<TRequest, TResponse>
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
-    where TResponse : IResult,IErrorFactory<TResponse>
+    where TResponse : IResult, IErrorFactory<TResponse>
 {
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken ct)
     {

@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Common.Behaviours;
+
 public class ExceptionLoggingBehaviour<TRequest, TResponse>(ILogger<TRequest> logger)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
@@ -10,7 +11,7 @@ public class ExceptionLoggingBehaviour<TRequest, TResponse>(ILogger<TRequest> lo
     {
         try
         {
-           return await next(ct);
+            return await next(ct);
         }
         catch (Exception ex)
         {

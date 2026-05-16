@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Application.Features.Identity;
+
 static public class IdentityApplicationErrors
 {
     private const string ClassName = "User";

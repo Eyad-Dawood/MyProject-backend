@@ -1,4 +1,5 @@
 ﻿namespace MyProject.Infrastructure.Settings;
+
 public class EmailSettings
 {
     public string Host { get; set; } = string.Empty;

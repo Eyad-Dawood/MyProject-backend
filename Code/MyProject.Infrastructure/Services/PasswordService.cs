@@ -1,5 +1,6 @@
 ﻿
 namespace MyProject.Infrastructure.Services;
+
 public class PasswordService(
     UserManager<AppUser> userManager,
     ILogger<PasswordService> logger) : IPasswordService
@@ -17,7 +18,7 @@ public class PasswordService(
 
         return new ResetPasswordTokenDto(user.Email!, encodedToken);
     }
-   
+
     public async Task<Result<Success>> ResetPasswordAsync(string email, string encodedToken, string newPassword, CancellationToken ct)
     {
         var user = await userManager.FindByEmailAsync(email);
@@ -32,7 +33,7 @@ public class PasswordService(
             decodedToken = Encoding.UTF8.GetString(
                 WebEncoders.Base64UrlDecode(encodedToken));
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             logger.LogError(ex, "Failed to decode the password reset token for email: {Email}", email);
             return InfrastructureIdentityErrors.InvalidEmailConfirmationToken;
