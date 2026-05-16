@@ -31,8 +31,28 @@ Write-Host "`nRenaming project from '$OldName' to '$NewProjectName'..." -Foregro
 # 2. Define files to process for content replacement
 # We include text-based files and exclude binaries and common build/git folders.
 $IncludeExtensions = @("*.sln", "*.csproj", "*.cs", "*.json", "*.yml", "*.sh", "Dockerfile", ".env", "*.props", "*.md")
-$ExcludePaths = @("bin", "obj", ".git", ".vs", ".idea")
-
+$IncludeExtensions = @(
+    "*.sln",
+    "*.csproj",
+    "*.cs",
+    "*.json",
+    "*.yml",
+    "*.yaml",
+    "*.sh",
+    "*.html",
+    "*.htm",
+    "*.css",
+    "*.js",
+    "*.ts",
+    "*.tsx",
+    "*.jsx",
+    "*.props",
+    "*.xml",
+    "*.config",
+    "*.md",
+    "Dockerfile",
+    ".env"
+)
 Write-Host "Updating file contents..." -ForegroundColor Gray
 $filesToUpdate = Get-ChildItem -Path $CurrentDir -Recurse -Include $IncludeExtensions | Where-Object {
     $fullName = $_.FullName
