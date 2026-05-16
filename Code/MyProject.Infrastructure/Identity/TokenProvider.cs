@@ -2,7 +2,8 @@
 
 public class TokenProvider
     (IAppDbContext context,
-    IConfiguration configuration): ITokenProvider
+    IConfiguration configuration,
+    TimeProvider timeProvider): ITokenProvider
 {
     public async Task<Result<TokenDto>> GenerateJwtTokenAsync(AppUserDto user, CancellationToken ct)
     {
@@ -25,7 +26,7 @@ public class TokenProvider
         var key = jwtSettings["Key"]!;
         var accessTokenExpritesInMinutes = int.Parse(jwtSettings["AccessTokenExpirationInMinutes"]!);
 
-        var expires = DateTime.UtcNow.AddMinutes(accessTokenExpritesInMinutes);
+        var expires = timeProvider.GetUtcNow().AddMinutes(accessTokenExpritesInMinutes);
 
         var claims = new List<Claim>()
         {
@@ -46,7 +47,7 @@ public class TokenProvider
         var descriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
-            Expires = expires,
+            Expires = expires.DateTime,
             Issuer = issure,
             Audience = audience,
             SigningCredentials = new SigningCredentials(
@@ -60,7 +61,7 @@ public class TokenProvider
         //delete old refresh token
         await context.RefreshTokens.
             Where(rt => rt.UserId == user.UserId)
-            .ExecuteDeleteAsync (ct); //Delete NOW!!
+            .ExecuteDeleteAsync (ct);
 
         //create new one
 
@@ -71,7 +72,7 @@ public class TokenProvider
             Guid.NewGuid(),
             GenerateRefreshToken(),
             user.UserId,
-            DateTime.UtcNow.AddDays(refreshTokenExpritesInDays));
+            timeProvider.GetUtcNow().AddDays(refreshTokenExpritesInDays));
 
         if (refreshTokenCreationResult.IsFailure)
         {
@@ -86,7 +87,7 @@ public class TokenProvider
         {
             AccessToken = tokenHandler.WriteToken(securityToken),
             RefreshToken = refreshTokenCreationResult.Value.Token,
-            ExpiresOnUtc = expires
+            ExpiresOnUtc = expires.DateTime
         };
     }
     private static string GenerateRefreshToken()
