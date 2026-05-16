@@ -1,145 +1,62 @@
-all pathes are relative from this point
+# MyProject Backend
 
+A robust, production-ready .NET 9 Web API boilerplate following Clean Architecture principles. This project is designed to be a solid foundation for building scalable and maintainable backend systems.
 
-1- Change MyProject.sln name to "your project name" 
+## 🏗️ Architecture
 
+The project is structured into four main layers:
+- **Domain**: Contains enterprise logic, entities, and value objects.
+- **Application**: Contains business logic, features (CQRS), and interfaces.
+- **Infrastructure**: Implementation of external concerns like Database (EF Core), Identity, and Caching.
+- **Api**: The entry point, handling HTTP requests, OpenApi (Swagger) documentation, and Middleware.
 
-2 - inside MyPrject.sln , replace all "MyProject" to "your prject name" 
+## 🚀 Getting Started
 
-3- inside Tests Folder 
-{
-    1 - changes 
-    MyProject.postman_environment.json
-    MyProject.postman_collection.json
-    To 
-    "your project name".postman_....
+### 1. Rename the Project
+To personalize this boilerplate, use the provided PowerShell script. This will recursively rename all occurrences of "MyProject" in file contents, file names, and directories.
 
-    2- change 
-    MyProject.Domain.UnitTests
-    MyProject.Application.UnitTests
-    MyProject.Application.SubcutaneousTests
-    To
-    "your project name"....
+1. Open PowerShell in the root directory.
+2. Run the script:
+   ```powershell
+   .\Rename-Project.ps1
+   ```
+3. Follow the prompt to enter your new project name (e.g., `MySuperApp`).
 
-    3 - inside MyProject.Application.SubcutaneousTests folder (or its new name)
-    {
+### 2. Configure Environment
+Create a `.env` file in the `Code` directory with your secrets and configuration. (A template is provided in the next section).
 
-     change    MyProject.Application.SubcutaneousTests.csproj 
-     To "your prject name".Application.SubcutaneousTests.csproj
+### 3. Run with Docker
+The project includes a complete observability stack (Seq, Prometheus, Grafana) and SQL Server.
 
-    }
+```bash
+cd Code
+docker-compose up -d
+```
 
-    4 - inside MyProject.Application.UnitTests folder (or its new name)
-    {
-        change    MyProject.Application.UnitTests.csproj
-     To "your project name".Application.UnitTests.csproj
-    }
+## 🛠️ Tech Stack
+- **Framework**: .NET 9
+- **Database**: SQL Server + Entity Framework Core
+- **Identity**: ASP.NET Core Identity with JWT
+- **Observability**: Seq (Logging), Prometheus & Grafana (Metrics)
+- **Mapping**: AutoMapper
+- **Validation**: FluentValidation
+- **Messaging/CQRS**: MediatR
+- **Testing**: xUnit, FluentAssertions, NSubstitute
 
-    5 - inside MyProject.Domain.UnitTests (or its new name)
-    {
-        change MyProject.Domain.UnitTests.csproj
-        to "your project name".Domain.UnitTests.csproj
-    }
+## 🧪 Testing
+The solution includes:
+- **Unit Tests**: Testing individual components in isolation.
+- **Subcutaneous Tests**: Testing the application layer through the MediatR pipeline, bypassing the API layer but including the database (using an in-memory or real test database).
 
+## 📄 Environment Variables (`.env`)
+Ensure the following variables are set in your `Code/.env` file:
 
-    4- inside Code folder{
-
-        
-
-        in prometheus.yml {
-            chenge "MyProject" to "your project name"
-        }
-
-        in Dockerfile{
-            change "MyProject" to "your project name"
-        }
-
-        in docker-entrypoint.sh{
-            change "MyProject" to "your project name"
-        }
-
-        in docker-compose.yml{
-            change "MyProject" to "your project name"
-        }
-
-        in .env{
-            change "MyProject" to "your project name"
-        }
-
-
-        change MyProject.Api name to "your project name".Api
-
-        in MyProject.Api (or its new name)
-        {
-
-            change "MyProject.Api.csproj" to "your project name".Api.csproj
-
-         in appsettings.json{
-             change "MyProject" to "your project name"
-         }
-
-         
-
-         in DependencyInjection.cs{
-             change "MyProject" to "your project name"
-         }
-
-         in GlobalUsing{
-             change "MyProject" to "your project name"
-         }
-
-         in OpenApi/Transformers/VersionInfoTransformer.cs
-         {
-             change "MyProject" to "your project name"
-         }
-        }
-
-        change MyProject.Domain name to "your project name".Domain
-
-
-        in MyProject.Domain (or its new name)
-        {
-            change "MyProject.Domain.csproj" to "your project name".Domain.csproj
-
-            in GlobalUsing{
-             change "MyProject" to "your project name"
-         }
-
-        }
-
-        change MyProject.Infrastructure name to "your project name".Infrastructure
-
-        in MyProject.Infrastructure (or its new name)
-        {
-            
-            change "MyProject.Infrastructure.csproj" to "your project name".Infrastructure.csproj
-
-            in GlobalUsing{
-             change "MyProject" to "your project name"
-         }
-
-
-
-        }
-
-        change MyProject.Application name to "your project name".Application
-
-
-    in MyProject.Application (or its new name)
-        {
-            
-            change "MyProject.Application.csproj" to "your project name".Application.csproj
-
-            in GlobalUsing{
-             change "MyProject" to "your project name"
-         }
-
-        
-
-
-
-    }
-
-
-
-}
+```env
+JWT_KEY=your-secure-32-char-key
+EMAIL=youremail@gmail.com
+EMAIL_PASSWORD=your-email-app-password
+SA_PASSWORD=YourStrongPassword123!
+SEQ_ADMIN_PASSWORD=YourSeqPassword
+GRAFANA_ADMIN_PASSWORD=YourGrafanaPassword
+DB_CONNECTION=Server=sqlserver,1433;Database=YourDbName;User=sa;Password=YourStrongPassword123!;TrustServerCertificate=True;MultipleActiveResultSets=True
+```
