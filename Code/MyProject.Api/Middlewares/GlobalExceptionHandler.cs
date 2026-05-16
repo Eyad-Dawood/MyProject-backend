@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Middlewares;
+﻿namespace MyProject.Api.Middlewares;
 
 public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService)
     : IExceptionHandler

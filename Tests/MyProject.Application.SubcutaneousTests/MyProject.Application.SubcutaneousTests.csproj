@@ -20,8 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Code\BookOrbit.Application\BookOrbit.Application.csproj" />
-    <ProjectReference Include="..\..\Code\BookOrbit.Infrastructure\BookOrbit.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Application\MyProject.Application.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Infrastructure\MyProject.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

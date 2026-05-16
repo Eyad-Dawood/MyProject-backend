@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Domain.Identity;
+﻿namespace MyProject.Domain.Identity;
 
 public static class RefreshTokenErrors
 {

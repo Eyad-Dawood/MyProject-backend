@@ -1,3 +1,3 @@
-namespace BookOrbit.Domain.Common;
+namespace MyProject.Domain.Common;
 
 public abstract class DomainEvent : INotification;

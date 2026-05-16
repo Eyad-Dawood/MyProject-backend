@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ConfirmEmail;
+﻿namespace MyProject.Application.Features.Identity.Commands.ConfirmEmail;
 public record ConfirmEmailCommand(
     string Email,
     string EncodedToken):IRequest<Result<Updated>>;

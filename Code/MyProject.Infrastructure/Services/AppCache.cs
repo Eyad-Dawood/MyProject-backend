@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Services;
+﻿namespace MyProject.Infrastructure.Services;
 public class AppCache : IAppCache
 {
     private readonly HybridCacheEntryFlags flags;

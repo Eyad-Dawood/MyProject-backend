@@ -1,8 +1,7 @@
 ﻿
-using BookOrbit.Application.Features.Identity.Queries.GenerateTokens;
-using BookOrbit.Application.Features.Students.Commands.CreateStudent;
+using MyProject.Application.Features.Identity.Queries.GenerateTokens;
 
-namespace BookOrbit.Application.Common.Behaviours;
+namespace MyProject.Application.Common.Behaviours;
 
 public class PerformanceBehaviour<TRequest, TResponse>(
     ILogger<TRequest> logger,
@@ -32,20 +31,9 @@ public class PerformanceBehaviour<TRequest, TResponse>(
             {
                 userName = await identityService.GetUserNameAsync(userId,ct);
             }
-
-            if(request is 
-                GenerateTokenQuery
-                or CreateStudentCommand)
-            {
-                //very secret information , cannot log the full request
-                logger.LogWarning(
-                    "Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, userId, userName, "Sensitive Information");
-            }
-            else
-            {
                 logger.LogWarning(
                     "Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}", requestName, elapsedMilliseconds, userId, userName, request);
-            }
+            
         }
 
         return response;

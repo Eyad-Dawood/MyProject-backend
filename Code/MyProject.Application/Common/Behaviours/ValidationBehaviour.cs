@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Behaviours;
+﻿namespace MyProject.Application.Common.Behaviours;
 public class ValidationBehaviour<TRequest, TResponse>(IValidator<TRequest>? validator = null)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>

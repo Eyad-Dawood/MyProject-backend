@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.SendResetPassword;
+﻿namespace MyProject.Application.Features.Identity.Commands.SendResetPassword;
 public class SendResetPasswordCommandValidator : AbstractValidator<SendResetPasswordCommand>
 {
     public SendResetPasswordCommandValidator()

@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ChangePassword;
+﻿namespace MyProject.Application.Features.Identity.Commands.ChangePassword;
 public class ChangePasswordCommandValidator : AbstractValidator<ChangePasswordCommand>
 {
     public ChangePasswordCommandValidator()

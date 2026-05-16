@@ -1,5 +1,5 @@
 
-namespace BookOrbit.Api.Middlewares;
+namespace MyProject.Api.Middlewares;
 
 public class RequestLogContextMiddleware(RequestDelegate next)
 {

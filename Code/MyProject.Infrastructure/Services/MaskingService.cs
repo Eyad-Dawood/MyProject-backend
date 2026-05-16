@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Services;
+﻿namespace MyProject.Infrastructure.Services;
 
 internal class MaskingService : IMaskingService
 {

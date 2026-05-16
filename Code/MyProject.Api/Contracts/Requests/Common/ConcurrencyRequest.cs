@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Contracts.Requests.Common;
+﻿namespace MyProject.Api.Contracts.Requests.Common;
 
 public abstract record ConcurrencyRequest
 {

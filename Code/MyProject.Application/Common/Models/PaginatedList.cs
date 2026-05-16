@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Models;
+﻿namespace MyProject.Application.Common.Models;
 
 public class PaginatedList<T>
 {

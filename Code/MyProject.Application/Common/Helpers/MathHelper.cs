@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Helpers;
+﻿namespace MyProject.Application.Common.Helpers;
 
 static public class MathHelper
 {

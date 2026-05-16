@@ -1,4 +1,4 @@
-namespace BookOrbit.Api.OpenApi.Transformers;
+namespace MyProject.Api.OpenApi.Transformers;
 
 internal sealed class VersionInfoTransformer : IOpenApiDocumentTransformer
 {

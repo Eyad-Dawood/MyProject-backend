@@ -1,10 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
-	  <Compile Remove="Features\LendingListings\StateMachien\**" />
-	  <EmbeddedResource Remove="Features\LendingListings\StateMachien\**" />
-	  <None Remove="Features\LendingListings\StateMachien\**" />
-	</ItemGroup>
-	<ItemGroup>
 		<PackageReference Include="FluentValidation" />
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="MediatR" />
@@ -21,7 +16,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\BookOrbit.Domain\BookOrbit.Domain.csproj" />
+		<ProjectReference Include="..\MyProject.Domain\MyProject.Domain.csproj" />
 	</ItemGroup>
 
 </Project>

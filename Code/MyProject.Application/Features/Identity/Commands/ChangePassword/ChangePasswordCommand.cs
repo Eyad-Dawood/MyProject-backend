@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ChangePassword;
+﻿namespace MyProject.Application.Features.Identity.Commands.ChangePassword;
 public record ChangePasswordCommand(
     string Email,
     string OldPassword,

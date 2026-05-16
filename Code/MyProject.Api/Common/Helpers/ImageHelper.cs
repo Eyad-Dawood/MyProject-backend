@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Common.Helpers;
+﻿namespace MyProject.Api.Common.Helpers;
 
 public class ImageHelper()
 {

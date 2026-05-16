@@ -1,4 +1,4 @@
-namespace BookOrbit.Domain.Common.Results.Abstractions;
+namespace MyProject.Domain.Common.Results.Abstractions;
 
 public interface IResult
 {

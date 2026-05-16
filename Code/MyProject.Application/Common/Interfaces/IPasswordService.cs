@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Interfaces;
+﻿namespace MyProject.Application.Common.Interfaces;
 public interface IPasswordService
 {
     Task<Result<Success>> ChangePasswordAsync(string email,string oldPassword, string newPassword);

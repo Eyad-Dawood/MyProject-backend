@@ -1,6 +1,6 @@
-namespace BookOrbit.Application.SubcutaneousTests.Identity.TestDoubles;
+namespace MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
 
-using BookOrbit.Application.Common.Interfaces;
+using MyProject.Application.Common.Interfaces;
 
 internal sealed class FakeRouteService : IRouteService
 {

@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Interfaces.GetAllQueryHandlers;
+﻿namespace MyProject.Application.Common.Interfaces.GetAllQueryHandlers;
     public abstract class BasePagedQueryHandler<TEntity, TDto, TQuery>
         : IRequestHandler<TQuery, Result<PaginatedList<TDto>>>
     where TEntity : Entity

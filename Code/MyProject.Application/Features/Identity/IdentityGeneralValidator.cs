@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Application.Features.Identity;
+namespace MyProject.Application.Features.Identity;
 static public class IdentityGeneralValidator
 {
 

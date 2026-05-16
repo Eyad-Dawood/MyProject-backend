@@ -1,11 +1,8 @@
 ﻿
-namespace BookOrbit.Infrastructure.BackgroundJobs
+namespace MyProject.Infrastructure.BackgroundJobs
 {
     public class ExpirationEntitiesMarkupService(
-        IOptions<BackgroundServicesSettings> options,
-        IServiceScopeFactory serviceScopeFactory,
-        ILogger<ExpirationEntitiesMarkupService> logger,
-        TimeProvider timeProvider) : BackgroundService
+        IOptions<BackgroundServicesSettings> options) : BackgroundService
     {
         private readonly BackgroundServicesSettings Options = options.Value;
 

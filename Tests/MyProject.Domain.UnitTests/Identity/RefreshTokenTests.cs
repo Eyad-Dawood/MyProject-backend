@@ -1,6 +1,6 @@
-namespace BookOrbit.Domain.UnitTests.Identity;
+namespace MyProject.Domain.UnitTests.Identity;
 
-using BookOrbit.Domain.Identity;
+using MyProject.Domain.Identity;
 using FluentAssertions;
 using Xunit;
 

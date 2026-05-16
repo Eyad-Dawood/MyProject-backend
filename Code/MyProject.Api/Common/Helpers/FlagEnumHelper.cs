@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Common.Helpers;
+﻿namespace MyProject.Api.Common.Helpers;
 public static class FlagEnumHelper
 {
     public static T? Map<T>(List<T>? values) where T : struct, Enum

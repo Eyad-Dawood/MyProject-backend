@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Interfaces.ConcurrencyServices;
+﻿namespace MyProject.Application.Common.Interfaces.ConcurrencyServices;
 
 public interface IConcurrencyService
 {

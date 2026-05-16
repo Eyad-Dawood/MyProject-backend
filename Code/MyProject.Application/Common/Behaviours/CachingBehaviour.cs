@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Application.Common.Behaviours;
+namespace MyProject.Application.Common.Behaviours;
 public class CachingBehaviour<TRequest, TResponse>(
     ILogger<CachingBehaviour<TRequest,TResponse>> logger,
     IAppCache appCache)

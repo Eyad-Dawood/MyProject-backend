@@ -1,4 +1,4 @@
-namespace BookOrbit.Domain.Common.Entities;
+namespace MyProject.Domain.Common.Entities;
 
 public interface IAuditableEntity
 {

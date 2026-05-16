@@ -1,10 +1,9 @@
 ﻿
-namespace BookOrbit.Infrastructure.Identity;
+namespace MyProject.Infrastructure.Identity;
 
 public class IdentityService(
     UserManager<AppUser> userManager,
-    ILogger<IdentityService> logger,
-    IMaskingService maskingService) : IIdentityService
+    ILogger<IdentityService> logger) : IIdentityService
 {
     public async Task<Result<AppUserDto>> AuthenticateAsync(string email, string password, CancellationToken ct)
     {
@@ -31,47 +30,6 @@ public class IdentityService(
             await userManager.GetClaimsAsync(user),
             user.EmailConfirmed);
     }
-
-    public async Task<Result<string>> CreateStudent(string Name,string email, string password, CancellationToken ct = default)
-    {
-        var user = new AppUser
-        {
-            UserName = Name,
-            Email = email,
-            EmailConfirmed = false,
-        };
-
-        var createResult = await userManager.CreateAsync(user, password);
-
-        if (!createResult.Succeeded)
-        {
-            logger.LogError(
-                "Failed to create user with email {Email}. Errors: {Errors}",
-                maskingService.MaskEmail(email),
-                string.Join(" | ", createResult.Errors.Select(e => e.Description)));
-
-            return InfrastructureIdentityErrors.UserCreationFaild;
-        }
-
-        string role = IdentityRoles.student.ToString();
-        var roleResult = await userManager.AddToRoleAsync(user, role);
-
-        if (!roleResult.Succeeded)
-        {
-            await userManager.DeleteAsync(user);
-
-            logger.LogError(
-                "Failed to add user with email {Email} to role {Role}. Errors: {Errors}",
-                maskingService.MaskEmail(email),
-                role,
-                string.Join(" | ", roleResult.Errors.Select(e => e.Description)));
-
-            return InfrastructureIdentityErrors.UserCreationFaild;
-        }
-
-        return user.Id;
-    }
-
     public async Task<Result<Deleted>> DeleteUserByIdAsync(string userId, CancellationToken ct = default)
     {
         var user = await userManager.FindByIdAsync(userId);
@@ -92,7 +50,6 @@ public class IdentityService(
         }
         return Result.Deleted;
     }
-
     public async Task<Result<AppUserDto>> GetUserByIdAsync(string id, CancellationToken ct = default)
     {
         var user = await userManager.FindByIdAsync(id);
@@ -108,17 +65,14 @@ public class IdentityService(
             await userManager.GetClaimsAsync(user),
             user.EmailConfirmed);
     }
-
     public async Task<string?> GetUserNameAsync(string userId, CancellationToken ct = default)
     {
         var user = await userManager.FindByIdAsync(userId);
 
         return user?.UserName;
     }
-
     public async Task<bool> UserEmailExists(string email, CancellationToken ct = default) =>
          await userManager.Users.AnyAsync(u => u.Email == email, ct);
-
     public async Task<Result<bool>> IsEmailConfirmedAsync(string userId, CancellationToken ct = default)
     {
         var user = await userManager.FindByIdAsync(userId);

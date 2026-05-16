@@ -1,4 +1,4 @@
-namespace BookOrbit.Domain.Common.Results;
+namespace MyProject.Domain.Common.Results;
 
 public enum ErrorKind
 {

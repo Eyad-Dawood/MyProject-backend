@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ResetPassowrd;
+﻿namespace MyProject.Application.Features.Identity.Commands.ResetPassowrd;
 public class ResetPasswordCommandHandler(
     IPasswordService passwordService,
     ILogger<ResetPasswordCommandHandler> logger) : IRequestHandler<ResetPasswordCommand, Result<Updated>>

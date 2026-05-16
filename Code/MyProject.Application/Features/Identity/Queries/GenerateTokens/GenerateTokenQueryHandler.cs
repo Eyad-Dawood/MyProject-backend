@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Queries.GenerateTokens;
+﻿namespace MyProject.Application.Features.Identity.Queries.GenerateTokens;
 
 public class GenerateTokenQueryHandler(
     ILogger<GenerateTokenQueryHandler>logger,

@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Infrastructure.Services;
+namespace MyProject.Infrastructure.Services;
 public class EmailConfirmationService(
     UserManager<AppUser> userManager,
     ILogger<EmailConfirmationService> logger) : IEmailConfirmationService

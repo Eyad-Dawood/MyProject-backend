@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Settings;
+﻿namespace MyProject.Infrastructure.Settings;
 public class CacheSettings
 {
     public bool UseDistributedCache { get; set; }

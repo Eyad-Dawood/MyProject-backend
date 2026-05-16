@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Infrastructure.Services;
+namespace MyProject.Infrastructure.Services;
 public class PasswordService(
     UserManager<AppUser> userManager,
     ILogger<PasswordService> logger) : IPasswordService

@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Services;
+﻿namespace MyProject.Api.Services;
 
 public class CurrentUser(IHttpContextAccessor httpContextAccessor) : ICurrentUser
 {

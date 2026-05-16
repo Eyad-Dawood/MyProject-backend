@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Data.Configurations;
+﻿namespace MyProject.Infrastructure.Data.Configurations;
 public static class ConcurrencyEntityConfiguration
 {
     public static void ConfigureConcurrency<T>(this EntityTypeBuilder<T> builder)

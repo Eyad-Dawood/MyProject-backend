@@ -1,6 +1,6 @@
 ﻿
 
-namespace BookOrbit.Api.Controllers;
+namespace MyProject.Api.Controllers;
 
 
 [ApiController]

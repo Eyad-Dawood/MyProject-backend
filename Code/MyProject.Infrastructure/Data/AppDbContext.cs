@@ -1,35 +1,8 @@
-namespace BookOrbit.Infrastructure.Data;
+namespace MyProject.Infrastructure.Data;
 public class AppDbContext(DbContextOptions<AppDbContext> options, IMediator mediator) : IdentityDbContext<AppUser>(options), IAppDbContext
 {
-    public DbSet<Student> Students => Set<Student>();
-
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
-    public DbSet<Book> Books => Set<Book>();
-
-    public DbSet<BookCopy> BookCopies => Set<BookCopy>();
-
-    public DbSet<LendingListRecord> LendingListRecords => Set<LendingListRecord>();
-
-    public DbSet<BorrowingRequest> BorrowingRequests => Set<BorrowingRequest>();
-
-    public DbSet<BorrowingTransaction> BorrowingTransactions => Set<BorrowingTransaction>();
-
-    public DbSet<BorrowingReview> BorrowingReviews => Set<BorrowingReview>();
-
-    public DbSet<BorrowingTransactionEvent> BorrowingTransactionEvents => Set<BorrowingTransactionEvent>();
-
-    public DbSet<PointTransaction> PointTransactions => Set<PointTransaction>();
-
-    public DbSet<Otp> Otps => Set<Otp>();
-
-    public DbSet<Notification> Notification => Set<Notification>();
-
-    public DbSet<ChatGroup> ChatGroups => Set<ChatGroup>();
-
-    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
-
-    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

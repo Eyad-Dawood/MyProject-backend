@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Behaviours;
+﻿namespace MyProject.Application.Common.Behaviours;
 public class ExceptionLoggingBehaviour<TRequest, TResponse>(ILogger<TRequest> logger)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull

@@ -1,11 +1,11 @@
-namespace BookOrbit.Application.SubcutaneousTests.Identity.Commands;
+namespace MyProject.Application.SubcutaneousTests.Identity.Commands;
 
-using BookOrbit.Application.Features.Identity.Commands.ChangePassword;
-using BookOrbit.Application.Features.Identity.Commands.ConfirmEmail;
-using BookOrbit.Application.Features.Identity.Commands.ResetPassowrd;
-using BookOrbit.Application.Features.Identity.Commands.SendEmailConfirmation;
-using BookOrbit.Application.Features.Identity.Commands.SendResetPassword;
-using BookOrbit.Application.SubcutaneousTests.Identity.TestDoubles;
+using MyProject.Application.Features.Identity.Commands.ChangePassword;
+using MyProject.Application.Features.Identity.Commands.ConfirmEmail;
+using MyProject.Application.Features.Identity.Commands.ResetPassowrd;
+using MyProject.Application.Features.Identity.Commands.SendEmailConfirmation;
+using MyProject.Application.Features.Identity.Commands.SendResetPassword;
+using MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;

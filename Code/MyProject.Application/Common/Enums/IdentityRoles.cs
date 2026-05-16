@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Enums;
+﻿namespace MyProject.Application.Common.Enums;
 
 public enum IdentityRoles // only providing names of roles
 {

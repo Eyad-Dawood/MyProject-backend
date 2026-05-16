@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application;
+﻿namespace MyProject.Application;
     static public class DependencyInjection
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)

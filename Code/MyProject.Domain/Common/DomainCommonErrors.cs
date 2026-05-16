@@ -1,4 +1,4 @@
-namespace BookOrbit.Domain.Common;
+namespace MyProject.Domain.Common;
 
 static public class DomainCommonErrors
 {

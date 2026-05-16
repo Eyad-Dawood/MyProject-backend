@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Infrastructure.Data.Interceptors;
+namespace MyProject.Infrastructure.Data.Interceptors;
 
 public class AuditableEntityInterceptor
     (TimeProvider timeProvider,

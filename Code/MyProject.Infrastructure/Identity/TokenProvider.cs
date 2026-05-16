@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Identity;
+﻿namespace MyProject.Infrastructure.Identity;
 
 public class TokenProvider
     (IAppDbContext context,

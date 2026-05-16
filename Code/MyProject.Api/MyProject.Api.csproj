@@ -24,8 +24,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\BookOrbit.Application\BookOrbit.Application.csproj" />
-		<ProjectReference Include="..\BookOrbit.Infrastructure\BookOrbit.Infrastructure.csproj" />
+		<ProjectReference Include="..\MyProject.Application\MyProject.Application.csproj" />
+		<ProjectReference Include="..\MyProject.Infrastructure\MyProject.Infrastructure.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -36,7 +36,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Include="wwwroot\uploads\books\DefaultBookCoverImage.png" />
+	  <Compile Remove="wwwroot\**" />
+	  <Content Remove="wwwroot\**" />
+	  <EmbeddedResource Remove="wwwroot\**" />
+	  <None Remove="wwwroot\**" />
 	</ItemGroup>
 
 </Project>

@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Application.Features.Identity.Commands.ConfirmEmail;
+namespace MyProject.Application.Features.Identity.Commands.ConfirmEmail;
 public class ConfirmEmailCommandHandler(
     IEmailConfirmationService emailConfirmationService,
     ILogger<ConfirmEmailCommandHandler> logger) : IRequestHandler<ConfirmEmailCommand, Result<Updated>>

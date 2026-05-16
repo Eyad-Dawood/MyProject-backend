@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Interfaces;
+﻿namespace MyProject.Application.Common.Interfaces;
 public interface IMaskingService
 {
     public string MaskEmail(string email);

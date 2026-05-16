@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Queries.GenerateTokens;
+﻿namespace MyProject.Application.Features.Identity.Queries.GenerateTokens;
 public class GenerateTokenQueryValidator : AbstractValidator<GenerateTokenQuery>
 {
     public GenerateTokenQueryValidator()
@@ -10,5 +10,6 @@ public class GenerateTokenQueryValidator : AbstractValidator<GenerateTokenQuery>
         RuleFor(x=> x.Password)
             .Cascade(CascadeMode.Stop)
             .PasswordRules();
+
     }
 }

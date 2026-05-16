@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Services.ConcurrencyServices;
+﻿namespace MyProject.Infrastructure.Services.ConcurrencyServices;
 
 public class ConcurrencyService(
     AppDbContext context,

@@ -1,12 +1,12 @@
-namespace BookOrbit.Application.SubcutaneousTests.Identity.Queries;
+namespace MyProject.Application.SubcutaneousTests.Identity.Queries;
 
 using System.Security.Claims;
-using BookOrbit.Application.Features.Identity.Queries.GenerateTokens;
-using BookOrbit.Application.Features.Identity.Queries.GetUserById;
-using BookOrbit.Application.Features.Identity.Queries.RefreshTokens;
-using BookOrbit.Application.SubcutaneousTests.Identity.TestDoubles;
-using BookOrbit.Application.SubcutaneousTests.Students;
-using BookOrbit.Domain.Identity;
+using MyProject.Application.Features.Identity.Queries.GenerateTokens;
+using MyProject.Application.Features.Identity.Queries.GetUserById;
+using MyProject.Application.Features.Identity.Queries.RefreshTokens;
+using MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
+using MyProject.Application.SubcutaneousTests.Students;
+using MyProject.Domain.Identity;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;

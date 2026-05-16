@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Identity.Policies;
+﻿namespace MyProject.Infrastructure.Identity.Policies;
 
 public class ActiveUserRequirement : IAuthorizationRequirement;
 

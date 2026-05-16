@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ResetPassowrd;
+﻿namespace MyProject.Application.Features.Identity.Commands.ResetPassowrd;
 public record ResetPasswordCommand(
     string Email,
     string EncodedToken,

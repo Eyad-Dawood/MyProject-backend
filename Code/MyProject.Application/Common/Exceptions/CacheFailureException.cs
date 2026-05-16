@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Exceptions;
+﻿namespace MyProject.Application.Common.Exceptions;
 public sealed class CacheFailureException<T>(T result) : Exception
 {
     public T Result { get; } = result;

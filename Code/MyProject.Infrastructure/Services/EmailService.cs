@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Infrastructure.Services;
+namespace MyProject.Infrastructure.Services;
 
 public class EmailService(
     IOptions<EmailSettings> settings,

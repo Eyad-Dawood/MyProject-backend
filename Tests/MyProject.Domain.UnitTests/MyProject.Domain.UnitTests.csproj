@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Code\BookOrbit.Domain\BookOrbit.Domain.csproj" />
-    <ProjectReference Include="..\..\Code\BookOrbit.Application\BookOrbit.Application.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Domain\MyProject.Domain.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Application\MyProject.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

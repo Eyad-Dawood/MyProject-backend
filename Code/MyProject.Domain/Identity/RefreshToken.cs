@@ -1,4 +1,4 @@
-namespace BookOrbit.Domain.Identity;
+namespace MyProject.Domain.Identity;
 
 public sealed class RefreshToken : Entity, IAuditableEntity
 {

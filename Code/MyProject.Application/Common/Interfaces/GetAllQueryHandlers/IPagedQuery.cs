@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Interfaces.GetAllQueryHandlers;
+﻿namespace MyProject.Application.Common.Interfaces.GetAllQueryHandlers;
 public interface IPagedQuery<TDto> : ICachedQuery<Result<PaginatedList<TDto>>> where TDto : class
 {
     int Page { get; }

@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.SendEmailConfirmation;
+﻿namespace MyProject.Application.Features.Identity.Commands.SendEmailConfirmation;
 public class SendEmailConfirmationCommandValidator : AbstractValidator<SendEmailConfirmationCommand>
 {
     public SendEmailConfirmationCommandValidator()

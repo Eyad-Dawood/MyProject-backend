@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Api.Controllers;
+namespace MyProject.Api.Controllers;
 
 [Route("api/v{version:apiVersion}/identity")]
 [ApiVersion("1.0")]

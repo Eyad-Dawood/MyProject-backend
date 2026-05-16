@@ -1,4 +1,4 @@
-namespace BookOrbit.Infrastructure;
+namespace MyProject.Infrastructure;
 static public class DependencyInjection
 {
     static public IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
@@ -40,7 +40,6 @@ static public class DependencyInjection
     static private IServiceCollection AddHostedServices(this IServiceCollection services)
     {
         services.AddHostedService<ExpirationEntitiesMarkupService>();
-        services.AddHostedService<OutboxMessagesBackgroundService>();
 
         return services;
     }
@@ -81,20 +80,10 @@ static public class DependencyInjection
         services.AddTransient<IAppCache, AppCache>();
         services.AddScoped<AppDbContextInitialiser>();
         services.AddTransient<IEmailService, EmailService>();
-        services.AddScoped<IStudentQueryService, StudentQueryService>();
         services.AddTransient<IEmailConfirmationService, EmailConfirmationService>();
         services.AddTransient<IRouteService, RouteService>();
         services.AddTransient<IPasswordService, PasswordService>();
         services.AddTransient<IEmailFormatService, EmailFormatService>();
-        services.AddTransient<IBookImageService, BookImageService>();
-        services.AddTransient<IStudentImageService, StudentImageService>();
-        services.AddTransient<IBorrowingTransactionOtpService, BorrowingTransactionOtpService>();
-        services.AddTransient<IBorrowingRequestOtpService, BorrowingRequestOtpService>();
-        services.AddTransient<ISystemNotificationService, SystemNotificationService>();
-        services.AddTransient<IChatService, ChatService>();
-        services.AddTransient<IRealTimeService, RealTimeService>();
-        services.AddTransient<IOutboxMessageService, OutboxMessageService>();
-        services.AddTransient<ISerializationService, SerializationService>();
         services.AddTransient<IConcurrencyService, ConcurrencyService>();
         return services;
     }
@@ -102,20 +91,9 @@ static public class DependencyInjection
     {
         services.AddScoped<IAuthorizationHandler, ActiveUserHandler>();
         services.AddScoped<IAuthorizationHandler, AdminOnlyHandler>();
-        services.AddScoped<IAuthorizationHandler, StudentOwnerShipHandler>();
         services.AddScoped<IAuthorizationHandler, RegisteredUserHandler>();
         services.AddScoped<IAuthorizationHandler, RegisteredUserOwnershipHandler>();
-        services.AddScoped<IAuthorizationHandler, StudentOnlyHandler>();
-        services.AddScoped<IAuthorizationHandler, ActiveStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingRequestBorrowingStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingRequestLendingStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, StudentOwnerOfBookCopyHandler>();
-        services.AddScoped<IAuthorizationHandler, StudentOwnerOfLendingListRecordHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingTransactionBorrowingStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingTransactionLendingStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, StudentAcceptedForLendingListRecordHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingRequestRelatedStudentHandler>();
-        services.AddScoped<IAuthorizationHandler, BorrowingTransactionRelatedStudentHandler>();
+
 
         services.AddAuthorizationBuilder()
 
@@ -128,12 +106,6 @@ static public class DependencyInjection
                 policy.Requirements.Add(new AdminOnlyRequirement());
             })
 
-            .AddPolicy(PoliciesNames.StudentOwnershipPolicy, policy =>
-            {
-                policy.Requirements.Add(new RegisteredUserRequirement());
-                policy.Requirements.Add(new StudentOwnerShipRequirement());
-            })
-
             .AddPolicy(PoliciesNames.RegisteredUserPolicy, policy =>
             {
                 policy.Requirements.Add(new RegisteredUserRequirement());
@@ -143,78 +115,7 @@ static public class DependencyInjection
             {
                 policy.Requirements.Add(new RegisteredUserRequirement());
                 policy.Requirements.Add(new RegisteredUserOwnershipRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.StudentOnlyPolicy, policy =>
-            {
-                policy.Requirements.Add(new RegisteredUserRequirement());
-                policy.Requirements.Add(new StudentOnlyRequirement());
-            })
-
-
-            .AddPolicy(PoliciesNames.ActiveStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new RegisteredUserRequirement());
-                policy.Requirements.Add(new ActiveStudentRequirement());
-
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingRequestBorrowingStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingRequestBorrowingStudentRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingRequestLendingStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingRequestLendingStudentRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingRequestRelatedStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingRequestRelatedStudentRequirement());
-            })
-
-
-            .AddPolicy(PoliciesNames.StudentOwnerOfBookCopyPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new StudentOwnerOfBookCopyRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.StudentOwnerOfLendingListRecordPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new StudentOwnerOfLendingListRecordRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingTransactionBorrowingStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingTransactionBorrowingStudentRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingTransactionLendingStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingTransactionLendingStudentRequirement());
-            })
-
-            .AddPolicy(PoliciesNames.BorrowingTransactionRelatedStudentPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new BorrowingTransactionRelatedStudentRequirement());
-            })
-
-
-            .AddPolicy(PoliciesNames.StudentAcceptedForLendingListRecordPolicy, policy =>
-            {
-                policy.Requirements.Add(new ActiveStudentRequirement());
-                policy.Requirements.Add(new StudentAcceptedForLendingListRecordRequirement());
-            })
-            ;
+            });
 
         return services;
     }

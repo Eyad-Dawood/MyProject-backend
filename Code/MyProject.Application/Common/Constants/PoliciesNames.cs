@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Common.Constants;
+﻿namespace MyProject.Application.Common.Constants;
 static public class PoliciesNames
 {
     // Only Users Who Confirmed Their Emails

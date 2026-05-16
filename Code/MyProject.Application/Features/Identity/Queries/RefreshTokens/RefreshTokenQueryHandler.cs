@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Queries.RefreshTokens;
+﻿namespace MyProject.Application.Features.Identity.Queries.RefreshTokens;
 public class RefreshTokenQueryHandler(
     ILogger<RefreshTokenQueryHandler> logger,
     ITokenProvider tokenProvider,

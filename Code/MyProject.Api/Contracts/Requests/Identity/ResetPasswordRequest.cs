@@ -1,4 +1,4 @@
-namespace BookOrbit.Api.Contracts.Requests.Identity;
+namespace MyProject.Api.Contracts.Requests.Identity;
 
 public record ResetPasswordRequest
 {

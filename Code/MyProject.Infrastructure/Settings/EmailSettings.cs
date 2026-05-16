@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Infrastructure.Settings;
+﻿namespace MyProject.Infrastructure.Settings;
 public class EmailSettings
 {
     public string Host { get; set; } = string.Empty;

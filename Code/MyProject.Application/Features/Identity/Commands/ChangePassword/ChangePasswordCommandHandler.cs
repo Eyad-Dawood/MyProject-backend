@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Application.Features.Identity.Commands.ChangePassword;
+﻿namespace MyProject.Application.Features.Identity.Commands.ChangePassword;
 public class ChangePasswordCommandHandler(
     IPasswordService passwordService,
     ILogger<ChangePasswordCommandHandler> logger) : IRequestHandler<ChangePasswordCommand, Result<Success>>

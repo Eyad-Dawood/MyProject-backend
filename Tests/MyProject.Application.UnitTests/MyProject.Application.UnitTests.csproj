@@ -17,9 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Code\BookOrbit.Application\BookOrbit.Application.csproj" />
-    <ProjectReference Include="..\..\Code\BookOrbit.Domain\BookOrbit.Domain.csproj" />
-    <ProjectReference Include="..\BookOrbit.Domain.UnitTests\BookOrbit.Domain.UnitTests.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Application\MyProject.Application.csproj" />
+    <ProjectReference Include="..\..\Code\MyProject.Domain\MyProject.Domain.csproj" />
+    <ProjectReference Include="..\MyProject.Domain.UnitTests\MyProject.Domain.UnitTests.csproj" />
   </ItemGroup>
 
 

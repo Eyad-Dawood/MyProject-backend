@@ -1,5 +1,5 @@
 ﻿
-namespace BookOrbit.Application.Common.Behaviours;
+namespace MyProject.Application.Common.Behaviours;
 
 public class ConcurrencyExceptionHandler<TRequest, TResponse>
     : IPipelineBehavior<TRequest, TResponse>

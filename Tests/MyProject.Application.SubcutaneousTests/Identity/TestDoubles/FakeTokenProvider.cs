@@ -1,9 +1,9 @@
-namespace BookOrbit.Application.SubcutaneousTests.Identity.TestDoubles;
+namespace MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
 
 using System.Security.Claims;
-using BookOrbit.Application.Common.Interfaces;
-using BookOrbit.Application.Features.Identity.Dtos;
-using BookOrbit.Domain.Common.Results;
+using MyProject.Application.Common.Interfaces;
+using MyProject.Application.Features.Identity.Dtos;
+using MyProject.Domain.Common.Results;
 
 internal sealed class FakeTokenProvider : ITokenProvider
 {

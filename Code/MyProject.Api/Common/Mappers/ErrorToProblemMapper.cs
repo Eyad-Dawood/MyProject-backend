@@ -1,4 +1,4 @@
-﻿namespace BookOrbit.Api.Common.Mappers
+﻿namespace MyProject.Api.Common.Mappers
 {
     public static class ErrorToProblemMapper
     {

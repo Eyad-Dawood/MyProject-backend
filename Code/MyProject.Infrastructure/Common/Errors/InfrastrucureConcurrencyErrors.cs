@@ -1,17 +1,15 @@
-﻿using BookOrbit.Application.Features.Students.Queries.GetStudentPublicProfileById;
-
-namespace BookOrbit.Infrastructure.Common.Errors;
+﻿namespace MyProject.Infrastructure.Common.Errors;
 
 public static class InfrastrucureConcurrencyErrors
 {
     private const string ClassName = "Infrastructure";
 
-    static public readonly Error InvalidConcurrencyFormat = ApplicationCommonErrors.CustomValidation(
+    static public readonly Error InvalidConcurrencyFormat = DomainCommonErrors.CustomValidation(
         ClassName,
         "InvalidConcurrencyFormat",
         "The provided concurrency token format is invalid.");
 
-    static public readonly Error ConcurrencyTokenRequired = ApplicationCommonErrors.CustomValidation(
+    static public readonly Error ConcurrencyTokenRequired = DomainCommonErrors.CustomValidation(
         ClassName,
         "ConcurrencyTokenRequired",
         "A concurrency token is required for this operation.");
