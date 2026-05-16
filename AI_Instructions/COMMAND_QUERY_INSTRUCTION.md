@@ -125,6 +125,11 @@ public static class <Entity>ApplicationErrors
     public static readonly Error AlreadyExists =
         ApplicationCommonErrors.CustomConflict(<Entity>Errors.ClassName, "AlreadyExists", "Entity already exists.");
 
+    // Use Domain Common Errors For Any Common Error Type [Failure , Validation , Conflict , etc]
+    // Example : 
+       public static readonly Error CanOnlyDeletePending =
+        DomainCommonErrors.CustomValidation(BookErrors.ClassName,"book","Books can only be deleted if they are in Pending status.");
+
     // Add one error per distinct business-rule failure or authorization check.
 }
 ```
