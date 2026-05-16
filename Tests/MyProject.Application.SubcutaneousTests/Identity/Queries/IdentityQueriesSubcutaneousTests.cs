@@ -1,14 +1,14 @@
 namespace MyProject.Application.SubcutaneousTests.Identity.Queries;
 
-using System.Security.Claims;
+using FluentAssertions;
+using Microsoft.Extensions.Logging.Abstractions;
 using MyProject.Application.Features.Identity.Queries.GenerateTokens;
 using MyProject.Application.Features.Identity.Queries.GetUserById;
 using MyProject.Application.Features.Identity.Queries.RefreshTokens;
+using MyProject.Application.SubcutaneousTests.Common;
 using MyProject.Application.SubcutaneousTests.Identity.TestDoubles;
-using MyProject.Application.SubcutaneousTests.Students;
 using MyProject.Domain.Identity;
-using FluentAssertions;
-using Microsoft.Extensions.Logging.Abstractions;
+using System.Security.Claims;
 using Xunit;
 
 public class IdentityQueriesSubcutaneousTests
@@ -58,7 +58,7 @@ public class IdentityQueriesSubcutaneousTests
     public async Task RefreshTokenQuery_ShouldReturnTokens_WhenRefreshTokenValid()
     {
         // Arrange
-        using var context = StudentTestFactory.CreateDbContext();
+        using var context = CommonTestsFactory.CreateDbContext();
         var identityService = new FakeIdentityService();
         var tokenProvider = new FakeTokenProvider();
         var userId = "user-1";
