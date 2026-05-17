@@ -30,7 +30,6 @@ ENV TZ=Africa/Cairo
 WORKDIR /app
 
 COPY --from=build /app/publish .
-RUN cp -r /app/wwwroot /app/wwwroot_backup
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 
 RUN chmod +x /docker-entrypoint.sh
