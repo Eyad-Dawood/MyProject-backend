@@ -11,7 +11,7 @@ You are implementing API controllers in a **CQRS + Result Pattern + Clean Archit
 - **ALWAYS** read existing patterns before writing: `ApiController`, similar feature controller(s), and request contracts.
 - **ALWAYS** route business execution through `ISender` (MediatR). Controllers orchestrate; handlers own business rules.
 - **ALWAYS** map failures to `Problem(...)` using `ApiController.Problem(List<Error>, HttpContext)`.
-- **NEVER** swallow `Result` failures. Every send call that can fail must short-circuit to `Problem(...)`.
+- **NEVER** swallow `Result` failures. Every send call that can fail must short-circuit to `Problem(...)` Using Match , dont return Status Code Always Use Match.
 - **NEVER** invent endpoint metadata. Build it from validator rules, handler logic, and domain methods.
 - **NEVER** break versioning/rate-limit conventions. Every endpoint must use `[MapToApiVersion("1.0")]` and rate limiting.
 - **ALWAYS** Ask User for every endpoint authorization policy
