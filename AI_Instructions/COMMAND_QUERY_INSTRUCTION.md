@@ -18,13 +18,13 @@ You are implementing features inside a **CQRS + Result Pattern + Clean Architect
 
 ## §2 Pre-Work: Interactive Rule Gathering (CRITICAL)
 
-**Before writing any code**, ask the user for business rules in plain language.
+**Before writing any code**, ask the user for business rules in plain language dont ask about authorization since you will not work in api layer.
 
 ### Translation Workflow
 1. Ask for domain constraints in business language.
 2. Translate each rule into a technical check.
 3. Implement checks using `context.<Entities>.AnyAsync(...)` (or equivalent) inside the handler.
-4. Map each failure to a named error in `<Entity>ApplicationErrors`.
+4. Map each failure to a named error in `<Entity>ApplicationErrors`. (error codes should always be lowercase if the code has more than 1 word spearate using `_` ex : student_id , borrowing_request_date)
 
 **Example:**
 
@@ -186,6 +186,7 @@ public record Update<Entity>Command(
 - **MUST** use extension methods from `<Entity>GeneralValidation`.
 - For nullable properties, use `.When(x => x.Property is not null)`.
 - `RowVersion` on concurrency commands: `.NotEmpty()`.
+- If the rule is for another entity like StudentOwnerId in BookCopy Dont Create a specific Rule in BookCopyGeneralValidation , use the rule from the EntityGeneralValidation in this case `StudentGeneralValidation`
 
 ```csharp
 namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
@@ -490,7 +491,7 @@ These run **automatically** on every MediatR request. **Do NOT duplicate their l
 ## §13 Implementation Checklist (Strict)
 
 - [ ] `<Entity>GeneralValidation.cs` — extension methods for all validated properties
-- [ ] `<Entity>ApplicationErrors.cs` — named errors for every failure path
+- [ ] `<Entity>ApplicationErrors.cs` — named errors for every failure path 
 - [ ] `<Entity>CachingConstants.cs` — tag, key, list key, expiration
 - [ ] DTOs created with `[JsonConstructor]` private constructor
 - [ ] Commands as `record` with correct return types and nullability parity
