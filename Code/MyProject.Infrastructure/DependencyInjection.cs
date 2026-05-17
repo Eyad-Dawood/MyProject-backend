@@ -62,9 +62,7 @@ static public class DependencyInjection
             options.User.RequireUniqueEmail = true;
 
             options.User.AllowedUserNameCharacters =
-                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" +
-                " " +
-                "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي";
+                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ";
 
         })
         .AddRoles<IdentityRole>()

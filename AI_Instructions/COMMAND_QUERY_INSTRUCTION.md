@@ -1,6 +1,6 @@
-# BookOrbit — Feature Implementation Master Instruction Set
+# MyProjectOrbit — Feature Implementation Master Instruction Set
 
-> **Authority:** This is the single, canonical reference for implementing any new feature in `BookOrbit.Application`. Follow every rule exactly. Deviation requires explicit user approval.
+> **Authority:** This is the single, canonical reference for implementing any new feature in `MyProjectOrbit.Application`. Follow every rule exactly. Deviation requires explicit user approval.
 
 ---
 
@@ -49,7 +49,7 @@ if (hasActiveRequest)
 ## §3 Canonical Folder & File Structure
 
 ```
-Code\BookOrbit.Application\Features\<Entities>\
+Code\MyProjectOrbit.Application\Features\<Entities>\
   <Entity>GeneralValidation.cs
   <Entity>ApplicationErrors.cs
   Dtos\
@@ -80,7 +80,7 @@ Code\BookOrbit.Application\Features\<Entities>\
   EventHandlers\                           ← only if domain events exist
     <DomainEvent>Handler.cs
 
-Code\BookOrbit.Application\Common\Constants\
+Code\MyProjectOrbit.Application\Common\Constants\
   <Entity>CachingConstants.cs
 ```
 
@@ -91,7 +91,7 @@ Code\BookOrbit.Application\Common\Constants\
 ### 4.1 `<Entity>GeneralValidation.cs`
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>;
+namespace MyProjectOrbit.Application.Features.<Entities>;
 
 public static class <Entity>GeneralValidation
 {
@@ -115,7 +115,7 @@ public static class <Entity>GeneralValidation
 > **Note:** `<Entity>Errors.ClassName` is a constant defined in the **Domain** layer's `<Entity>Errors` class.
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>;
+namespace MyProjectOrbit.Application.Features.<Entities>;
 
 public static class <Entity>ApplicationErrors
 {
@@ -137,7 +137,7 @@ public static class <Entity>ApplicationErrors
 ### 4.3 `<Entity>CachingConstants.cs`
 
 ```csharp
-namespace BookOrbit.Application.Common.Constants;
+namespace MyProjectOrbit.Application.Common.Constants;
 
 public static class <Entity>CachingConstants
 {
@@ -167,7 +167,7 @@ public static class <Entity>CachingConstants
 - **Nullability:** Command properties **MUST** mirror domain nullability (`string?`, `Guid?`, etc.).
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public record Update<Entity>Command(
     Guid Id,
@@ -188,7 +188,7 @@ public record Update<Entity>Command(
 - `RowVersion` on concurrency commands: `.NotEmpty()`.
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public class Update<Entity>CommandValidator : AbstractValidator<Update<Entity>Command>
 {
@@ -231,7 +231,7 @@ public class Update<Entity>CommandValidator : AbstractValidator<Update<Entity>Co
 ### 7A — Update/State-Change Handler (with Concurrency)
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public class Update<Entity>CommandHandler(
     ILogger<Update<Entity>CommandHandler> logger,
@@ -280,7 +280,7 @@ public class Update<Entity>CommandHandler(
 ### 7B — Create Handler
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Commands.Create<Entity>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Create<Entity>;
 
 public class Create<Entity>CommandHandler(
     ILogger<Create<Entity>CommandHandler> logger,
@@ -322,7 +322,7 @@ public class Create<Entity>CommandHandler(
 ### 8A — Paginated List Query (Cached)
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
 
 public record Get<Entities>Query(
     int Page,
@@ -347,7 +347,7 @@ GetAll handlers **MUST** inherit `BasePagedQueryHandler<TEntity, TDto, TQuery>` 
 - *(Optional)* `ApplySearch()`, `ApplyFilters()`.
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
+namespace MyProjectOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
 
 public class Get<Entities>QueryHandler(IAppDbContext context)
     : BasePagedQueryHandler<<Entity>, <Entity>ListItemDto, Get<Entities>Query>
@@ -393,7 +393,7 @@ public record Get<Entity>ByIdQuery(Guid Id) : ICachedQuery<Result<<Entity>Dto>>
 - Use `IRouteService` to resolve media/image URLs when building DTOs.
 
 ```csharp
-namespace BookOrbit.Application.Features.<Entities>.Dtos;
+namespace MyProjectOrbit.Application.Features.<Entities>.Dtos;
 
 public record <Entity>Dto
 {
