@@ -79,26 +79,12 @@ foreach ($file in $filesToUpdate) {
 
 # 3. Rename files containing "MyProject"
 Write-Host "`nRenaming files..." -ForegroundColor Gray
-
-$SpecialLowercaseFiles = @(
-    "prometheus.yml",
-    "dockerfile",
-    "docker-compose.yml"
-)
-
 $filesToRename = Get-ChildItem -Path $CurrentDir -Recurse -File | Where-Object {
     $_.Name -match $OldName -and -not ($_.FullName -match "\\\.git\\")
 }
 
 foreach ($file in $filesToRename) {
-
     $newName = $file.Name -replace $OldName, $NewProjectName
-
-    # لو الملف من الملفات الخاصة دي خليه lowercase بالكامل
-    if ($SpecialLowercaseFiles -contains $newName.ToLower()) {
-        $newName = $newName.ToLower()
-    }
-
     try {
         Rename-Item -Path $file.FullName -NewName $newName -ErrorAction Stop
         Write-Host "  Renamed File: $($file.Name) -> $newName" -ForegroundColor Yellow
