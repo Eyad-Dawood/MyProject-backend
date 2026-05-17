@@ -30,7 +30,6 @@ Write-Host "`nRenaming project from '$OldName' to '$NewProjectName'..." -Foregro
 
 # 2. Define files to process for content replacement
 # We include text-based files and exclude binaries and common build/git folders.
-$IncludeExtensions = @("*.sln", "*.csproj", "*.cs", "*.json", "*.yml", "*.sh", "Dockerfile", ".env", "*.props", "*.md")
 $IncludeExtensions = @(
     "*.sln",
     "*.csproj",
@@ -53,21 +52,35 @@ $IncludeExtensions = @(
     "Dockerfile",
     ".env"
 )
+$ExcludePaths = @(
+    ".git",
+    "bin",
+    "obj",
+    "node_modules"
+)
 Write-Host "Updating file contents..." -ForegroundColor Gray
 $filesToUpdate = Get-ChildItem -Path $CurrentDir -Recurse -Include $IncludeExtensions | Where-Object {
     $fullName = $_.FullName
     $skip = $false
     foreach ($p in $ExcludePaths) {
-        if ($fullName -match "\\$p\\") { $skip = $true; break }
+    if ($fullName -match "\\$([regex]::Escape($p))\\") {
+        $skip = $true
+        break
     }
+}
     $skip -eq $false
 }
 
 foreach ($file in $filesToUpdate) {
     try {
         $content = Get-Content $file.FullName -Raw -ErrorAction SilentlyContinue
-        if ($null -ne $content -and $content.Contains($OldName)) {
-            $newContent = $content -replace $OldName, $NewProjectName
+        if ($null -ne $content -and ($content.Contains($OldName) -or $content.Contains("L$OldName"))) {
+
+            # Replace L{OldName} => lowercase new name
+            $newContent = $content -replace "L$([regex]::Escape($OldName))", $NewProjectName.ToLower()
+
+            # Replace normal OldName => NewProjectName
+            $newContent = $newContent -replace [regex]::Escape($OldName), $NewProjectName
             # Use UTF8 encoding to preserve characters, though most C# files are UTF8 with BOM
             Set-Content -Path $file.FullName -Value $newContent -Encoding UTF8
             Write-Host "  Updated: $($file.FullName.Replace($CurrentDir, ''))" -ForegroundColor Green

@@ -1,12 +1,12 @@
 ﻿services:
-  MyProject-api:
-    container_name: MyProject-api
+  LMyProject-api:
+    container_name: LMyProject-api
     build:
       context: .
       dockerfile: Dockerfile
       target: final
 
-    image: eyaddawood/MyProject-api:v1
+    image: eyaddawood/LMyProject-api:v1
 
     env_file:
       - .env 
@@ -38,11 +38,11 @@
       jaeger:
         condition: service_started
     networks:
-    - MyProject-net
+    - LMyProject-net
     restart: unless-stopped
 
   sqlserver:
-    container_name: MyProject-sql
+    container_name: LMyProject-sql
     image: mcr.microsoft.com/mssql/server:2022-latest
     env_file:
       - .env
@@ -59,7 +59,7 @@
       retries: 12
       start_period: 20s
     networks:
-      - MyProject-net
+      - LMyProject-net
     restart: always
 
 
@@ -75,7 +75,7 @@
       - SEQ_FIRSTRUN_NOAUTHENTICATION=false
       - SEQ_FIRSTRUN_ADMINPASSWORD=${SEQ_ADMIN_PASSWORD}
    networks:
-     - MyProject-net
+     - LMyProject-net
    ports:
      - "5341:5341"
      - "8081:80"
@@ -90,9 +90,9 @@
    ports:
      - "9090:9090"
    networks:
-     - MyProject-net
+     - LMyProject-net
    depends_on:
-     - MyProject-api
+     - LMyProject-api
    restart: unless-stopped
 
 
@@ -109,7 +109,7 @@
     volumes:
       - grafana-data:/var/lib/grafana
     networks:
-      - MyProject-net
+      - LMyProject-net
     depends_on:
       - prometheus
       - jaeger
@@ -124,10 +124,10 @@
       - "4317:4317"
       - "4318:4318"
     networks:
-      - MyProject-net
+      - LMyProject-net
     
 networks:
-  MyProject-net:
+  LMyProject-net:
     driver: bridge
 
 volumes:
