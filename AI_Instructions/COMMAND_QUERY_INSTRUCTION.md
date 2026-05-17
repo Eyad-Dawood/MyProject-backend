@@ -1,6 +1,6 @@
-# MyProjectOrbit — Feature Implementation Master Instruction Set
+# MyProject — Feature Implementation Master Instruction Set
 
-> **Authority:** This is the single, canonical reference for implementing any new feature in `MyProjectOrbit.Application`. Follow every rule exactly. Deviation requires explicit user approval.
+> **Authority:** This is the single, canonical reference for implementing any new feature in `MyProject.Application`. Follow every rule exactly. Deviation requires explicit user approval.
 
 ---
 
@@ -49,7 +49,7 @@ if (hasActiveRequest)
 ## §3 Canonical Folder & File Structure
 
 ```
-Code\MyProjectOrbit.Application\Features\<Entities>\
+Code\MyProject.Application\Features\<Entities>\
   <Entity>GeneralValidation.cs
   <Entity>ApplicationErrors.cs
   Dtos\
@@ -80,7 +80,7 @@ Code\MyProjectOrbit.Application\Features\<Entities>\
   EventHandlers\                           ← only if domain events exist
     <DomainEvent>Handler.cs
 
-Code\MyProjectOrbit.Application\Common\Constants\
+Code\MyProject.Application\Common\Constants\
   <Entity>CachingConstants.cs
 ```
 
@@ -91,7 +91,7 @@ Code\MyProjectOrbit.Application\Common\Constants\
 ### 4.1 `<Entity>GeneralValidation.cs`
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>;
+namespace MyProject.Application.Features.<Entities>;
 
 public static class <Entity>GeneralValidation
 {
@@ -115,7 +115,7 @@ public static class <Entity>GeneralValidation
 > **Note:** `<Entity>Errors.ClassName` is a constant defined in the **Domain** layer's `<Entity>Errors` class.
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>;
+namespace MyProject.Application.Features.<Entities>;
 
 public static class <Entity>ApplicationErrors
 {
@@ -137,7 +137,7 @@ public static class <Entity>ApplicationErrors
 ### 4.3 `<Entity>CachingConstants.cs`
 
 ```csharp
-namespace MyProjectOrbit.Application.Common.Constants;
+namespace MyProject.Application.Common.Constants;
 
 public static class <Entity>CachingConstants
 {
@@ -167,7 +167,7 @@ public static class <Entity>CachingConstants
 - **Nullability:** Command properties **MUST** mirror domain nullability (`string?`, `Guid?`, etc.).
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProject.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public record Update<Entity>Command(
     Guid Id,
@@ -189,7 +189,7 @@ public record Update<Entity>Command(
 - If the rule is for another entity like StudentOwnerId in BookCopy Dont Create a specific Rule in BookCopyGeneralValidation , use the rule from the EntityGeneralValidation in this case `StudentGeneralValidation`
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProject.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public class Update<Entity>CommandValidator : AbstractValidator<Update<Entity>Command>
 {
@@ -232,7 +232,7 @@ public class Update<Entity>CommandValidator : AbstractValidator<Update<Entity>Co
 ### 7A — Update/State-Change Handler (with Concurrency)
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Update<Entity>;
+namespace MyProject.Application.Features.<Entities>.Commands.Update<Entity>;
 
 public class Update<Entity>CommandHandler(
     ILogger<Update<Entity>CommandHandler> logger,
@@ -281,7 +281,7 @@ public class Update<Entity>CommandHandler(
 ### 7B — Create Handler
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Commands.Create<Entity>;
+namespace MyProject.Application.Features.<Entities>.Commands.Create<Entity>;
 
 public class Create<Entity>CommandHandler(
     ILogger<Create<Entity>CommandHandler> logger,
@@ -323,7 +323,7 @@ public class Create<Entity>CommandHandler(
 ### 8A — Paginated List Query (Cached)
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
+namespace MyProject.Application.Features.<Entities>.Queries.Get<Entities>;
 
 public record Get<Entities>Query(
     int Page,
@@ -346,9 +346,11 @@ GetAll handlers **MUST** inherit `BasePagedQueryHandler<TEntity, TDto, TQuery>` 
 - `ProjectToDto()` — projects to `IQueryable<TDto>`.
 - `SortMappings` — dictionary mapping sort column strings to ordering functions.
 - *(Optional)* `ApplySearch()`, `ApplyFilters()`.
+- If Entity Has Value Object that search term will be applied to it in `ApplySearch()` use ValueObject.Normalize(); before searching 
+- dont add a validator for GetAllQuery
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Queries.Get<Entities>;
+namespace MyProject.Application.Features.<Entities>.Queries.Get<Entities>;
 
 public class Get<Entities>QueryHandler(IAppDbContext context)
     : BasePagedQueryHandler<<Entity>, <Entity>ListItemDto, Get<Entities>Query>
@@ -361,13 +363,31 @@ public class Get<Entities>QueryHandler(IAppDbContext context)
 
     protected override IQueryable<<Entity>> GetBaseQuery() => context.<Entities>.AsNoTracking();
 
+    
     protected override IQueryable<<Entity>> ApplySearch(IQueryable<<Entity>> query, Get<Entities>Query request)
     {
         if (string.IsNullOrWhiteSpace(request.SearchTerm)) return query;
         var term = request.SearchTerm.ToLower();
         return query.Where(e => e.Name.Value.ToLower().Contains(term));
     }
+    //OR
+    protected override IQueryable<<Entity>> ApplySearch(IQueryable<<Entity>> query, Get<Entities>Query request)
+    {
+    if (string.IsNullOrWhiteSpace(request.SearchTerm)) return query;
 
+    var normalizedTitle = BookTitle.Normalize(request.SearchTerm);
+    var normalizedISBN = ISBN.Normalize(request.SearchTerm);
+    var normalizedPublisher = BookPublisher.Normalize(request.SearchTerm);
+    var normalizedAuthor = BookAuthor.Normalize(request.SearchTerm);
+
+
+    return query.Where(e =>
+        e.Title.Value.Contains(normalizedTitle) ||
+        e.Author.Value.Contains(normalizedAuthor) ||
+        e.Publisher.Value.Contains(normalizedPublisher) ||
+        e.ISBN.Value.Contains(normalizedISBN));
+    }
+    
     protected override IQueryable<<Entity>ListItemDto> ProjectToDto(IQueryable<<Entity>> query) =>
         query.Select(e => new <Entity>ListItemDto(e.Id, e.Name.Value, e.RowVersion));
 }
@@ -394,7 +414,7 @@ public record Get<Entity>ByIdQuery(Guid Id) : ICachedQuery<Result<<Entity>Dto>>
 - Use `IRouteService` to resolve media/image URLs when building DTOs.
 
 ```csharp
-namespace MyProjectOrbit.Application.Features.<Entities>.Dtos;
+namespace MyProject.Application.Features.<Entities>.Dtos;
 
 public record <Entity>Dto
 {

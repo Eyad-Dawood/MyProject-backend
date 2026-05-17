@@ -1,4 +1,6 @@
-﻿namespace MyProject.Application.Common.Interfaces.GetAllQueryHandlers;
+﻿using MyProject.Application.Common.Constants;
+
+namespace MyProject.Application.Common.Interfaces.GetAllQueryHandlers;
 
 public abstract class BasePagedQueryHandler<TEntity, TDto, TQuery>
     : IRequestHandler<TQuery, Result<PaginatedList<TDto>>>
@@ -30,8 +32,8 @@ where TQuery : IPagedQuery<TDto>
 
         int count = await entityQuery.CountAsync(ct);
 
-        int page = Math.Max(1, query.Page);
-        int pageSize = Math.Max(1, query.PageSize);
+        int page = Math.Clamp(query.Page, QuerySettings.MinPageNumber, QuerySettings.MaxPageNumber);
+        int pageSize = Math.Clamp(query.PageSize, QuerySettings.MinPageSize, QuerySettings.MaxPageSize);
 
         entityQuery = entityQuery.ApplyPagination(page, pageSize);
 
