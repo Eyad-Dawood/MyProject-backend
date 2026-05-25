@@ -13,12 +13,12 @@ namespace MyProject.Infrastructure.BackgroundJobs
 
         protected override async Task ExecuteAsync(CancellationToken ct)
         {
-            var timer = new PeriodicTimer(
+           /* var timer = new PeriodicTimer(
                 TimeSpan.FromMinutes(Options.ExpirationCheckIntervalInMinutes));
 
             while (await timer.WaitForNextTickAsync(ct))
             {
-                /*using var scope = serviceScopeFactory.CreateScope();
+                using var scope = serviceScopeFactory.CreateScope();
                 var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
                 logger.LogInformation(
@@ -71,12 +71,12 @@ namespace MyProject.Infrastructure.BackgroundJobs
                     }
                     else
                     {
-                            logger.LogInformation(
-                            "No rows to update in {Table} for expiration check",
-                            tableName);
+                        logger.LogInformation(
+                        "No rows to update in {Table} for expiration check",
+                        tableName);
                     }
-                }*/
-            }
+                }
+            }*/
         }
     }
 }
