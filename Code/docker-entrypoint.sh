@@ -3,4 +3,4 @@ set -e
 
 echo "Starting container..."
 
-exec dotnet WorkShop.Api.dll
+exec dotnet MyProject.Api.dll
