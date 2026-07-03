@@ -1,3 +1,5 @@
+using MyProject.Infrastructure.Identity.Policies.Users;
+
 namespace MyProject.Infrastructure;
 
 static public class DependencyInjection

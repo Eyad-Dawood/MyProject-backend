@@ -1,4 +1,4 @@
-﻿namespace MyProject.Infrastructure.Identity.Policies;
+﻿namespace MyProject.Infrastructure.Identity.Policies.Users;
 
 public class RegisteredUserRequirement : IAuthorizationRequirement;
 
