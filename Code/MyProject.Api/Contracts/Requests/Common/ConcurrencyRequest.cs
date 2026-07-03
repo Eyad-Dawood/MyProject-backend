@@ -1,6 +1,6 @@
 ﻿namespace MyProject.Api.Contracts.Requests.Common;
 
-public abstract record ConcurrencyRequest
+public  record ConcurrencyRequest
 {
-    public abstract string RowVersion { get; set; }
+    public string RowVersion { get; set; } = string.Empty;
 }
